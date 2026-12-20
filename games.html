@@ -23,23 +23,28 @@
 <p>Below, you will find all of my games along with a short description. Choose a game to play or download it.</p>
 <section class="games"><div class="gamelist" data-json="games.json" data-empty="No games have been added yet." data-level="2">
 <div class="gamegroup" data-name="Online Games"><h2>Online Games</h2>
-<ul>
-<li><a href="https://willow-bend-g3j.pages.dev/">Willow Bend Farm</a> - A cozy online idle game where you can farm, fish, cook, gather and so much more</li>
-</ul></div>
+<article class="entry"><h3>Willow Bend Farm</h3>
+<p>A cozy online idle game where you can farm, fish, cook, gather and so much more</p>
+<p><a class="button" href="https://willow-bend-g3j.pages.dev/">Play online</a></p></article>
+</div>
 </div></section>
 <p>Please check back here every so often to see if a new game has arrived. When one has, you will find it at the top of the list of its group. I’ll also write a post about it in the blog, which you can reach from the menu at the top.</p>
 </main>
 <footer><p>© 2026 SoundStorm Entertainment. All rights reserved.</p></footer>
 <script>
 (function(){var boxes=document.querySelectorAll('.gamelist');if(!boxes.length)return;
-function item(g){var li=document.createElement('li');var a=document.createElement('a');a.href=g.link||'#';a.textContent=g.name;li.appendChild(a);if(g.description){li.appendChild(document.createTextNode(' - '+g.description));}return li;}
-boxes.forEach(function(box){var lv=box.getAttribute('data-level');fetch(box.getAttribute('data-json')).then(function(r){return r.json();}).catch(function(){return [];}).then(function(list){
-list.slice().reverse().forEach(function(g){var k=(g.group||'').trim();var ul;
+function label(g,isApp){var u=(g.link||'').split('#')[0].split('?')[0].toLowerCase();return /\.(zip|exe|msi|7z|rar|apk|dmg|pdf)$/.test(u)?'Download':(isApp?'Open online':'Play online');}
+function entry(g,lv,isApp){var a=document.createElement('article');a.className='entry';var h=document.createElement('h'+Math.min(6,lv));h.textContent=g.name||'';a.appendChild(h);
+String(g.description||'').split('\n').forEach(function(t){t=t.trim();if(t){var p=document.createElement('p');p.textContent=t;a.appendChild(p);}});
+var p=document.createElement('p');var l=document.createElement('a');l.className='button';l.href=g.link||'#';l.textContent=label(g,isApp);p.appendChild(l);a.appendChild(p);return a;}
+boxes.forEach(function(box){var lv=parseInt(box.getAttribute('data-level'),10)||2;var isApp=box.getAttribute('data-json')==='apps.json';
+fetch(box.getAttribute('data-json')).then(function(r){return r.json();}).catch(function(){return [];}).then(function(list){
+list.slice().reverse().forEach(function(g){var k=(g.group||'').trim();
 if(k){var grp=null;box.querySelectorAll('.gamegroup').forEach(function(x){if((x.getAttribute('data-name')||'').trim().toLowerCase()===k.toLowerCase()){grp=x;}});
-if(!grp){grp=document.createElement('div');grp.className='gamegroup';grp.setAttribute('data-name',k);var h=document.createElement('h'+lv);h.textContent=k;grp.appendChild(h);grp.appendChild(document.createElement('ul'));box.appendChild(grp);}
-ul=grp.querySelector('ul');}
-else{ul=box.querySelector('ul.top');if(!ul){ul=document.createElement('ul');ul.className='top';box.insertBefore(ul,box.firstChild);}}
-ul.insertBefore(item(g),ul.firstChild);});
+if(!grp){grp=document.createElement('div');grp.className='gamegroup';grp.setAttribute('data-name',k);var h=document.createElement('h'+lv);h.textContent=k;grp.appendChild(h);box.appendChild(grp);}
+grp.insertBefore(entry(g,lv+1,isApp),grp.firstElementChild.nextSibling);}
+else{var top=box.querySelector('div.top');if(!top){top=document.createElement('div');top.className='top';box.insertBefore(top,box.firstChild);}
+top.insertBefore(entry(g,lv,isApp),top.firstChild);}});
 if(!box.children.length){box.innerHTML='<p>'+box.getAttribute('data-empty')+'</p>';}});});})();
 </script>
 </body>
