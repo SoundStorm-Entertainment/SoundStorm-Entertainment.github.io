@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try my apps - SoundStorm Entertainment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<p><strong>SoundStorm Entertainment</strong> - The storm of sounds is about to unfold</p>
+<nav aria-label="Main menu"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="games.html">Games</a></li>
+<li><a href="apps.html" aria-current="page">Apps</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact-me.html">Contact me</a></li>
+</ul></nav>
+</header>
+<main id="main">
+<h1>Try my apps</h1>
+<p>Below, you will find all of my apps along with a short description. Choose an app to download it.</p>
+<section class="games"><div class="gamelist" data-json="apps.json" data-empty="No apps have been added yet." data-level="2">
+</div></section>
+<p>Please check back here every so often to see if a new app has arrived. When one has, you will find it at the top of the list of its group. I’ll also write a post about it in the blog, which you can reach from the menu at the top.</p>
+</main>
+<footer><p>© 2026 SoundStorm Entertainment. All rights reserved.</p></footer>
+<script>
+(function(){var boxes=document.querySelectorAll('.gamelist');if(!boxes.length)return;
+function item(g){var li=document.createElement('li');var a=document.createElement('a');a.href=g.link||'#';a.textContent=g.name;li.appendChild(a);if(g.description){li.appendChild(document.createTextNode(' - '+g.description));}return li;}
+boxes.forEach(function(box){var lv=box.getAttribute('data-level');fetch(box.getAttribute('data-json')).then(function(r){return r.json();}).catch(function(){return [];}).then(function(list){
+list.slice().reverse().forEach(function(g){var k=(g.group||'').trim();var ul;
+if(k){var grp=null;box.querySelectorAll('.gamegroup').forEach(function(x){if((x.getAttribute('data-name')||'').trim().toLowerCase()===k.toLowerCase()){grp=x;}});
+if(!grp){grp=document.createElement('div');grp.className='gamegroup';grp.setAttribute('data-name',k);var h=document.createElement('h'+lv);h.textContent=k;grp.appendChild(h);grp.appendChild(document.createElement('ul'));box.appendChild(grp);}
+ul=grp.querySelector('ul');}
+else{ul=box.querySelector('ul.top');if(!ul){ul=document.createElement('ul');ul.className='top';box.insertBefore(ul,box.firstChild);}}
+ul.insertBefore(item(g),ul.firstChild);});
+if(!box.children.length){box.innerHTML='<p>'+box.getAttribute('data-empty')+'</p>';}});});})();
+</script>
+</body>
+</html>
