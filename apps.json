@@ -1,1 +1,3 @@
-[]
+[
+  {"name": "Black Screen Recorder", "link": "https://github.com/SoundStorm-Entertainment/black-screen-recorder/releases/download/v1/black-screen-recorder.zip", "description": "This program lets you record videos with a black screen, with your microphone muted or unmuted.\nI created it because I could not find a properly accessible program that does it, so I decided to make my own. I hope you will find it useful, too.", "group": "Creation Tools"}
+]
