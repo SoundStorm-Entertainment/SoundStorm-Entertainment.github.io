@@ -6,4 +6,4 @@ a{color:var(--lk);text-decoration:underline}a:focus,.button:focus{outline:3px so
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:0.5rem;z-index:9}
 nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0.5rem 1.2rem}
 .button{display:inline-block;border:2px solid var(--lk);padding:0.4rem 1rem;border-radius:0.4rem;text-decoration:none;font-weight:bold}
-img{max-width:100%;height:auto}h1,h2,h3,h4{line-height:1.25}summary{cursor:pointer;font-weight:bold;padding:0.3rem 0}details{border:1px solid var(--fg);border-radius:0.4rem;padding:0.2rem 0.8rem;margin:0.6rem 0}footer{border-top:1px solid var(--fg);margin-top:2rem}
+img{max-width:100%;height:auto}h1,h2,h3,h4{line-height:1.25}summary{cursor:pointer;font-weight:bold;padding:0.3rem 0}details{border:1px solid var(--fg);border-radius:0.4rem;padding:0.2rem 0.8rem;margin:0.6rem 0}footer{border-top:1px solid var(--fg);margin-top:2rem}.entry{margin:1.2rem 0}
