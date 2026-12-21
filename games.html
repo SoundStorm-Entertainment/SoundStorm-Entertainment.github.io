@@ -33,7 +33,7 @@
 <footer><p>© 2026 SoundStorm Entertainment. All rights reserved.</p></footer>
 <script>
 (function(){var boxes=document.querySelectorAll('.gamelist');if(!boxes.length)return;
-function label(g,isApp){var u=(g.link||'').split('#')[0].split('?')[0].toLowerCase();return /\.(zip|exe|msi|7z|rar|apk|dmg|pdf)$/.test(u)?'Download':(isApp?'Open online':'Play online');}
+function label(g,isApp){var u=(g.link||'').split('#')[0].split('?')[0].toLowerCase();return /\.(zip|exe|msi|7z|rar|apk|dmg|pdf|iso)$/.test(u)?'Download':(isApp?'Open online':'Play online');}
 function entry(g,lv,isApp){var a=document.createElement('article');a.className='entry';var h=document.createElement('h'+Math.min(6,lv));h.textContent=g.name||'';a.appendChild(h);
 String(g.description||'').split('\n').forEach(function(t){t=t.trim();if(t){var p=document.createElement('p');p.textContent=t;a.appendChild(p);}});
 var p=document.createElement('p');var l=document.createElement('a');l.className='button';l.href=g.link||'#';l.textContent=label(g,isApp);p.appendChild(l);a.appendChild(p);return a;}
