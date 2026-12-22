@@ -14,6 +14,7 @@
 <li><a href="index.html">Home</a></li>
 <li><a href="games.html">Games</a></li>
 <li><a href="apps.html" aria-current="page">Apps</a></li>
+<li><a href="music.html">Music</a></li>
 <li><a href="blog.html">Blog</a></li>
 <li><a href="contact-me.html">Contact me</a></li>
 </ul></nav>
@@ -29,17 +30,18 @@
 <script>
 (function(){var boxes=document.querySelectorAll('.gamelist');if(!boxes.length)return;
 function label(g,isApp){var u=(g.link||'').split('#')[0].split('?')[0].toLowerCase();return /\.(zip|exe|msi|7z|rar|apk|dmg|pdf|iso)$/.test(u)?'Download':(isApp?'Open online':'Play online');}
-function entry(g,lv,isApp){var a=document.createElement('article');a.className='entry';var h=document.createElement('h'+Math.min(6,lv));h.textContent=g.name||'';a.appendChild(h);
+function entry(g,lv,isApp,isMus){var a=document.createElement('article');a.className='entry';var h=document.createElement('h'+Math.min(6,lv));h.textContent=g.name||'';a.appendChild(h);
 String(g.description||'').split('\n').forEach(function(t){t=t.trim();if(t){var p=document.createElement('p');p.textContent=t;a.appendChild(p);}});
+if(isMus){var au=document.createElement('audio');au.controls=true;au.preload='none';au.src=g.link||'';au.setAttribute('aria-label',g.name||'');a.appendChild(au);return a;}
 var p=document.createElement('p');var l=document.createElement('a');l.className='button';l.href=g.link||'#';l.textContent=label(g,isApp);p.appendChild(l);a.appendChild(p);return a;}
-boxes.forEach(function(box){var lv=parseInt(box.getAttribute('data-level'),10)||2;var isApp=box.getAttribute('data-json')==='apps.json';
+boxes.forEach(function(box){var lv=parseInt(box.getAttribute('data-level'),10)||2;var isApp=box.getAttribute('data-json')==='apps.json';var isMus=box.getAttribute('data-json')==='music.json';
 fetch(box.getAttribute('data-json')).then(function(r){return r.json();}).catch(function(){return [];}).then(function(list){
 list.slice().reverse().forEach(function(g){var k=(g.group||'').trim();
 if(k){var grp=null;box.querySelectorAll('.gamegroup').forEach(function(x){if((x.getAttribute('data-name')||'').trim().toLowerCase()===k.toLowerCase()){grp=x;}});
 if(!grp){grp=document.createElement('div');grp.className='gamegroup';grp.setAttribute('data-name',k);var h=document.createElement('h'+lv);h.textContent=k;grp.appendChild(h);box.appendChild(grp);}
-grp.insertBefore(entry(g,lv+1,isApp),grp.firstElementChild.nextSibling);}
+grp.insertBefore(entry(g,lv+1,isApp,isMus),grp.firstElementChild.nextSibling);}
 else{var top=box.querySelector('div.top');if(!top){top=document.createElement('div');top.className='top';box.insertBefore(top,box.firstChild);}
-top.insertBefore(entry(g,lv,isApp),top.firstChild);}});
+top.insertBefore(entry(g,lv,isApp,isMus),top.firstChild);}});
 if(!box.children.length){box.innerHTML='<p>'+box.getAttribute('data-empty')+'</p>';}});});})();
 </script>
 </body>
