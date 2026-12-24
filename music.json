@@ -1,3 +1,4 @@
 [
+  {"name": "Sleigh Chase", "link": "music/sleigh-chase.flac", "description": "Christmas is usually cozy, isn't it? Well, in this track, christmas is epic.\nSomebody has stolen the presents, after all. So let's hop onto the sleigh, and the chase begins!", "group": "Christmas"},
   {"name": "The big christmas medley", "link": "music/the-big-christmas-medley.mp3", "description": "13 and a half minutes of Christmas with a big orchestra. Eight well-known songs, from Carol of the Bells to Jingle Bells, that flow into each other.\nThis one comes as an MP3, since the WAV would have been a bit too big to upload. The quality difference is hardly noticeable though.", "group": "Christmas"}
 ]
